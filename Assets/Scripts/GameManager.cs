@@ -13,60 +13,97 @@ public class GameManager : MonoBehaviour
     public Image blackScreenImage;
     public GameObject winScreen;
     public TMP_Text countText;
-    
+
+    //Timer & Lose Condition
+    [SerializeField, Min(1f)] private float roundSeconds = 300f;
+    [SerializeField] private TMP_Text timerText;
+    [SerializeField] private GameObject loseScreen;
+
+    private float timeRemaining;
+    private bool hasLost;
+
+    public bool RoundEnded => hasWon || hasLost;
+
     // Counts
     private int collectibleCount;
     public int winCount;
 
     // Game Elements
     public List<Collectible> collectibles;
+    private int returnedBoneCount;
+    private bool hasWon;
 
     // Start is called before the first frame update
     void Start()
     {
-        // Reset the UI for the start of the game
-        blackScreenImage.color = Color.clear;
-        countText.text = "Collected: 0";
+        if (blackScreenImage != null)
+            blackScreenImage.color = Color.clear;
+
+        if (countText != null)
+            countText.text = "Carrying: 0";
+
+        timeRemaining = roundSeconds;
+            RefreshTimer();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        TrackCollectibles();
+        if (RoundEnded)
+            return;
+
+        timeRemaining = Mathf.Max(0f, timeRemaining - Time.deltaTime);
+            RefreshTimer();
+
+        if (timeRemaining > 0f)
+            return;
+
+        hasLost = true;
+            Debug.Log("Time's up! The thieves got away.");
+
+        if (loseScreen != null)
+            loseScreen.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
     }
 
-    // Check our list of Collectibles to see if any of them have been collected by the player
-    private void TrackCollectibles()
+    private void RefreshTimer()
     {
-        foreach (Collectible collectible in collectibles)
+        if (timerText == null)
+            return;
+
+        int seconds = Mathf.CeilToInt(timeRemaining);
+        timerText.text = $"{seconds / 60:00}:{seconds % 60:00}";
+    }
+
+    public void AddToCollectibleCount()
+    {
+        collectibleCount++;
+
+        if (countText != null)
+            countText.text = $"Carrying: {collectibleCount} | Returned: {returnedBoneCount}";
+
+        Debug.Log($"Bones carried: {collectibleCount}");
+    }
+
+    public void ReturnCarriedBones()
+    {
+        if (RoundEnded || collectibleCount == 0)
+            return;
+
+        returnedBoneCount += collectibleCount;
+        collectibleCount = 0;
+
+        if (countText != null)
+            countText.text = $"Carrying: 0 | Returned: {returnedBoneCount}";
+
+        if (winCount > 0 && returnedBoneCount >= winCount)
         {
-            if (collectible.isCollected)
-            {
-                AddToCollectibleCount();
-            }
+            hasWon = true;
+            Debug.Log("You win! All bones were returned.");
 
-            // If the collectible is destroyed, remove it from the list and start the loop over
-            // Without this check, we will keep adding the same collectible to the count every time TrackCollectibles() is called
-            if (collectible == null)
-            {
-                collectibles.Remove(collectible);
-                break;
-            }
-        }
-    }
-
-    private void AddToCollectibleCount()
-    {
-        Debug.Log("Add to the Collectible Count!");
-
-        collectibleCount++; // ++ adds one to the current value of an int variable
-        countText.text = "Collected: " + collectibleCount.ToString();
-        Debug.Log($"New Collectible Count is {collectibleCount}");
-
-        // We've collected a new collectible! Do we have enough collectibles to win the game?
-        if (collectibleCount == winCount)
-        {
-            GameOver();
+            if (winScreen != null)
+                GameOver();
         }
     }
 

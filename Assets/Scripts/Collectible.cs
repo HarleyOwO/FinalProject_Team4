@@ -2,17 +2,23 @@ using UnityEngine;
 
 public class Collectible : MonoBehaviour
 {
+    [SerializeField] private GameManager gameManager;
     public bool isCollected = false;
 
     private void OnTriggerEnter(Collider other)
     {
-        // What should happen if something with the Player tag enters the trigger box?
-        if (other.gameObject.tag == "Player")
-        {
-            Debug.Log($"Collect: {this.name}");
-            isCollected = true;
+        if (isCollected || !other.CompareTag("Player"))
+            return;
 
-            Destroy(this.gameObject);
-        }
+        if (gameManager != null && gameManager.RoundEnded)
+            return;
+
+        isCollected = true;
+
+        if (gameManager != null)
+            gameManager.AddToCollectibleCount();
+
+        Debug.Log($"Collect: {gameObject.name}");
+            Destroy(gameObject);
     }
 }
