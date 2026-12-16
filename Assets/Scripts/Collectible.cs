@@ -3,22 +3,30 @@ using UnityEngine;
 public class Collectible : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private GameObject outlineVisual;
     public bool isCollected = false;
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (isCollected || !other.CompareTag("Player"))
-            return;
+    public bool CanCollect =>
+        !isCollected && gameManager != null && !gameManager.RoundEnded;
 
-        if (gameManager != null && gameManager.RoundEnded)
+    private void Awake()
+    {
+        SetHighlighted(false);
+    }
+
+    public void SetHighlighted(bool highlighted)
+    {
+        if (outlineVisual != null)
+            outlineVisual.SetActive(highlighted);
+    }
+
+    public void Collect()
+    {
+        if (!CanCollect)
             return;
 
         isCollected = true;
-
-        if (gameManager != null)
-            gameManager.AddToCollectibleCount();
-
-        Debug.Log($"Collect: {gameObject.name}");
-            Destroy(gameObject);
+        gameManager.AddToCollectibleCount();
+        Destroy(gameObject);
     }
 }

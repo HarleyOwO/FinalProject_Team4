@@ -239,6 +239,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartScreenMenu
   gameplaySceneName: Museum_AmandaVersion
+  startupFade: {fileID: 1620918163}
 --- !u!1 &344033852
 GameObject:
   m_ObjectHideFlags: 0
@@ -800,7 +801,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 93, y: 13}
+  m_AnchoredPosition: {x: 92.99994, y: 12.999939}
   m_SizeDelta: {x: 600, y: 330}
   m_Pivot: {x: 1, y: 1}
 --- !u!114 &888227568
@@ -1111,7 +1112,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c87b38dd81198443b7273092abb9f22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartupFade
-  fadeSeconds: 5
+  fadeSeconds: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
