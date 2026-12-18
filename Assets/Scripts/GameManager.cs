@@ -18,6 +18,8 @@ public class GameManager : MonoBehaviour
     [SerializeField, Min(1f)] private float roundSeconds = 300f;
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private GameObject loseScreen;
+    [SerializeField] private GameObject completedDinosaur;
+    [SerializeField] private OutcomeTransition outcomeTransition;
 
     private float timeRemaining;
     private bool hasLost;
@@ -59,12 +61,7 @@ public class GameManager : MonoBehaviour
 
         hasLost = true;
             Debug.Log("Time's up! The thieves got away.");
-
-        if (loseScreen != null)
-            loseScreen.SetActive(true);
-
-        Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
+            outcomeTransition.PlayLoss();
     }
 
     private void RefreshTimer()
@@ -100,10 +97,11 @@ public class GameManager : MonoBehaviour
         if (winCount > 0 && returnedBoneCount >= winCount)
         {
             hasWon = true;
+            if (completedDinosaur != null)
+                completedDinosaur.SetActive(true);
             Debug.Log("You win! All bones were returned.");
 
-            if (winScreen != null)
-                GameOver();
+            outcomeTransition.PlayWin();
         }
     }
 
