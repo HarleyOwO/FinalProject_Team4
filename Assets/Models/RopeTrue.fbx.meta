@@ -1,9 +1,19 @@
 fileFormatVersion: 2
-guid: 30b272a6f02b6e24383160a03ce506a5
+guid: 8cf8ef9a00d89854089e894c21c2f5af
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #50
+    second: {fileID: 2100000, guid: 4f5a6f00f3224db4e949083a5b51e0fa, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Rope1
+    second: {fileID: 2800000, guid: 98f3d28228e0fc84d9ba3ae883717fa6, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

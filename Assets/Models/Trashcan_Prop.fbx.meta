@@ -3,7 +3,17 @@ guid: e8978efca721ea548bb5e7dc1b791c02
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #48
+    second: {fileID: 2100000, guid: f8a575c5d7fc7734eac58615218bc540, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: trashcan_color
+    second: {fileID: 2800000, guid: 57a6b0e1277ad5e4796d40c0122366cf, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

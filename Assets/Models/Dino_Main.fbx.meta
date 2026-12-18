@@ -3,7 +3,17 @@ guid: f857967df12dd554aaa325d31be1004b
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #73
+    second: {fileID: 2100000, guid: 0207e26e16acda94ca9a29b92580a7cd, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: main Dino Color
+    second: {fileID: 2800000, guid: 1ebbc08b251291347b5dd3391c241f2f, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0

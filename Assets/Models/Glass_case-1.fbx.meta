@@ -3,7 +3,22 @@ guid: c152f84d4cb16944ab814d16acfca077
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Material #49
+    second: {fileID: 2100000, guid: ebf9ce26fc8f95f4eb98b262b5ab2bd8, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: Stand_color
+    second: {fileID: 2800000, guid: cf894bb51d3e21b48ad7faaf0af5245e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: TrasMap_1
+    second: {fileID: 2800000, guid: cd263786dffa5f143a5dc380b84b2f07, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
