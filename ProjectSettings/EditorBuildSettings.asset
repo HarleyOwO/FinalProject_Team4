@@ -6,8 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/StartScreen.unity
-    guid: fcbf74212fd1a724ca02b29582c9a7f8
+    path: Assets/Scenes/StartMenu.unity
+    guid: bd495f01ecc1fc04eb63e60e702b0292
+  - enabled: 1
+    path: Assets/Scenes/Cutscene One.unity
+    guid: 0e1f03469619f1e46936a947ee17c30e
+  - enabled: 1
+    path: Assets/Scenes/Cutscene_Two.unity
+    guid: e88fcf0758f92614cb870968720ee605
   - enabled: 1
     path: Assets/Scenes/Museum_AmandaVersion.unity
     guid: 314946b17a013c542ad5e80b6ec1b152
@@ -17,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/WinScreen.unity
     guid: a1201c81afbec1c42a20a2fafdd3de7e
+  - enabled: 1
+    path: Assets/Scenes/StartScreen.unity
+    guid: fcbf74212fd1a724ca02b29582c9a7f8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}
