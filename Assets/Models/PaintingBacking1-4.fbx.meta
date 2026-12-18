@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c152f84d4cb16944ab814d16acfca077
+guid: 90f5e3ddf1b01b549a7c396b05e33b90
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
@@ -7,18 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: Material #49
-    second: {fileID: 2100000, guid: ebf9ce26fc8f95f4eb98b262b5ab2bd8, type: 2}
+      name: Material #82
+    second: {fileID: 2100000, guid: 66c11f49cccf46c4a9949f5ba61fa6e1, type: 2}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: Stand_color
-    second: {fileID: 2800000, guid: cf894bb51d3e21b48ad7faaf0af5245e, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: TrasMap_1
-    second: {fileID: 2800000, guid: cd263786dffa5f143a5dc380b84b2f07, type: 3}
+      name: Painting
+    second: {fileID: 2800000, guid: c2d920afd6e6af74c80065a84f83b770, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
